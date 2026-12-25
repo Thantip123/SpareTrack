@@ -1,0 +1,16 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=".35", nodesep=".4", ranksep="1", label="SpareTrack  |  SQLite schema v3 (selected fields)", labelloc=t, fontsize=23, fontname="DejaVu Sans Bold"];
+  node [shape=record, style="filled", fillcolor="#f0f6f2", color="#aac8b8", fontname="DejaVu Sans", fontsize=12, margin=".15,.1"];
+  edge [color="#507c69", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+  parts [fillcolor="#dcece2", label="{spare_parts|PK id\lUK item_no (NOCASE)\lsub_component, brand\ldescriptions, note\lbalance, min_stock, max_stock\lmachine and supplier fields\lcreated_by, created_date, created_time\l}"];
+  tx [label="{transactions|PK id\lFK part_id (required)\litem_no, brand, descriptions\lquantity, price, total_price\lwithdraw_date, withdraw_by, reason\lstatus, balance_after\l}"];
+  history [label="{history|PK id\lFK part_id (nullable)\litem_no, sub_component\laction, operator\ldate, time, detail\l}"];
+  moves [label="{stock_movements|PK id\lFK part_id (nullable)\litem_no, description, kind\ldelta, before_qty, after_qty\lunit_cost, operator, reason\lsupplier, reference, occurred_at\l}"];
+  orders [label="{order_status|PK / FK part_id\lstatus, updated_at\l}"];
+  metadata [label="{metadata|PK key\lvalue\l}",fillcolor="#f8f6ed"];
+  parts -> tx [label="1 : 0..*\nRESTRICT"];
+  parts -> history [label="0..1 : 0..*\nSET NULL"];
+  parts -> moves [label="0..1 : 0..*\nSET NULL"];
+  parts -> orders [label="1 : 0..1\nCASCADE"];
+  {rank=same; tx; history; moves; orders; metadata;}
+}

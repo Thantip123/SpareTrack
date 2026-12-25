@@ -1,0 +1,8 @@
+# Direct runtime dependencies tested on Python 3.12 (Linux release candidate).
+pandas==2.2.3
+numpy==2.3.5
+matplotlib==3.10.8
+Pillow==13.0.0
+openpyxl==3.1.5
+xlrd==2.0.1
+reportlab==4.4.10

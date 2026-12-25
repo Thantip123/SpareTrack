@@ -1,0 +1,29 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.35", nodesep="0.45", ranksep="0.65", label="SpareTrack  |  desktop application architecture", labelloc=t, fontsize=24, fontname="DejaVu Sans Bold"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#c4d7ce", fillcolor="#f1f7f4", margin="0.2,0.15"];
+  edge [color="#628776", fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+  user [label="Maintenance operator", fillcolor="#e0eee6"];
+  entry [label="main.py\nTkinter application"];
+  subgraph cluster_ui {
+    label=""; fontname="DejaVu Sans"; color="#b9d4c4"; style="rounded";
+    shell [label="Presentation · Tkinter / ttk\nResponsive shell · minimal.py / application.py"];
+    pages [label="7 pages · Matplotlib charts\nDashboard · Inventory · Withdrawal\nStock control · Stock in · Analytics · Data tools"];
+    shell -> pages;
+  }
+  db [label="database.py\nValidation · SQLite transactions\nAudit and inventory snapshots", fillcolor="#d7eae0"];
+  analytics [label="analytics.py\nABC · forecast · reorder\nRead-only"];
+  output [label="excel.py / reports.py\nExcel input / export · PDF"];
+  ledger [label="stock.py\nMovement ledger"];
+  backup [label="backup.py / migrate_copy.py\nVerified SQLite copies"];
+  storage [shape=cylinder, label="Local SQLite v3\n6 tables", fillcolor="#d7eae0"];
+  files [label="Local files\nExcel · PDF · images · backups", fillcolor="#f8f6ed"];
+  user -> entry -> shell;
+  pages -> db [label="read / write"];
+  pages -> analytics [label="data frames"];
+  pages -> output [label="import / export"];
+  pages -> backup;
+  db -> ledger [label="same transaction"];
+  db -> storage; ledger -> storage;
+  backup -> storage [label="copy / verify"];
+  output -> files; backup -> files;
+}

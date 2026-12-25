@@ -1,0 +1,103 @@
+Phase 4 RC1 | Local Linux Python 3.12.16
+Command: python -W error::DeprecationWarning -m unittest discover -s tests -v
+test_atomic_success_and_snapshots (test_database.DatabaseTests.test_atomic_success_and_snapshots) ... Database operation failed: ValidationError
+ok
+test_concurrent_withdrawals (test_database.DatabaseTests.test_concurrent_withdrawals) ... ok
+test_delete_unused_and_order_status (test_database.DatabaseTests.test_delete_unused_and_order_status) ... ok
+test_demo_idempotent (test_database.DatabaseTests.test_demo_idempotent) ... ok
+test_duplicate_case_insensitive (test_database.DatabaseTests.test_duplicate_case_insensitive) ... Database operation failed: IntegrityError
+ok
+test_excel_roundtrip (test_database.DatabaseTests.test_excel_roundtrip) ... ok
+test_import_duplicate_rejected (test_database.DatabaseTests.test_import_duplicate_rejected) ... Database operation failed: ValidationError
+ok
+test_import_upsert_preserves_other_records (test_database.DatabaseTests.test_import_upsert_preserves_other_records) ... ok
+test_injected_audit_failure_rolls_back_stock_and_transaction (test_database.DatabaseTests.test_injected_audit_failure_rolls_back_stock_and_transaction) ... ok
+test_invalid_import_all_or_nothing (test_database.DatabaseTests.test_invalid_import_all_or_nothing) ... Database operation failed: ValidationError
+ok
+test_invalid_numbers_and_limits (test_database.DatabaseTests.test_invalid_numbers_and_limits) ... Database operation failed: ValidationError
+Database operation failed: ValidationError
+Database operation failed: ValidationError
+Database operation failed: ValidationError
+Database operation failed: ValidationError
+ok
+test_pdf_reports_and_reprint_no_stock_change (test_database.DatabaseTests.test_pdf_reports_and_reprint_no_stock_change) ... ok
+test_period_and_monthly_metrics (test_database.DatabaseTests.test_period_and_monthly_metrics) ... ok
+test_reject_insufficient_and_invalid (test_database.DatabaseTests.test_reject_insufficient_and_invalid) ... ok
+test_reject_legacy_database (test_database.DatabaseTests.test_reject_legacy_database) ... ok
+test_stale_edit (test_database.DatabaseTests.test_stale_edit) ... Database operation failed: ValidationError
+ok
+test_status_counts (test_database.DatabaseTests.test_status_counts) ... ok
+test_update_only_target_and_stable_id (test_database.DatabaseTests.test_update_only_target_and_stable_id) ... Database operation failed: ValidationError
+ok
+test_database_failure_during_import_rolls_back_all_rows (test_database.ImportIntegrationTests.test_database_failure_during_import_rolls_back_all_rows) ... Database operation failed: IntegrityError
+ok
+test_legacy_positional_format_recognized (test_database.ImportIntegrationTests.test_legacy_positional_format_recognized) ... ok
+test_abc_forecast_and_reorder (test_phase3.AnalyticsTests.test_abc_forecast_and_reorder) ... ok
+test_bad_lead_time (test_phase3.AnalyticsTests.test_bad_lead_time) ... ok
+test_demo_separate_and_reproducible (test_phase3.AnalyticsTests.test_demo_separate_and_reproducible) ... ok
+test_insufficient_history_min_max (test_phase3.AnalyticsTests.test_insufficient_history_min_max) ... ok
+test_max_is_cap (test_phase3.AnalyticsTests.test_max_is_cap) ... ok
+test_atomic_rollback_movement_failure (test_phase3.StockLedgerTests.test_atomic_rollback_movement_failure) ... ok
+test_backup_restore_isolated (test_phase3.StockLedgerTests.test_backup_restore_isolated) ... ok
+test_concurrent_receipts_and_issue (test_phase3.StockLedgerTests.test_concurrent_receipts_and_issue) ... ok
+test_edit_import_adjustments (test_phase3.StockLedgerTests.test_edit_import_adjustments) ... ok
+test_invalid_receipt_does_not_write (test_phase3.StockLedgerTests.test_invalid_receipt_does_not_write) ... ok
+test_legacy_invalid_backup (test_phase3.StockLedgerTests.test_legacy_invalid_backup) ... ok
+test_migrate_copy_preserves_source (test_phase3.StockLedgerTests.test_migrate_copy_preserves_source) ... ok
+test_migration_baseline_and_idempotent (test_phase3.StockLedgerTests.test_migration_baseline_and_idempotent) ... ok
+test_receive_and_withdraw_ledger (test_phase3.StockLedgerTests.test_receive_and_withdraw_ledger) ... ok
+test_release_cli_isolated (test_release.ReleaseCheckTests.test_release_cli_isolated) ... ok
+test_confirm_uses_atomic_service_and_clears_form (test_ui_logic.UILogicTests.test_confirm_uses_atomic_service_and_clears_form) ... ok
+test_invalid_nan_form_does_not_save (test_ui_logic.UILogicTests.test_invalid_nan_form_does_not_save) ... ok
+test_reprint_does_not_mutate_stock (test_ui_logic.UILogicTests.test_reprint_does_not_mutate_stock) ... ok
+test_period_filter (test_ui_polish.UIPolishTests.test_period_filter) ... ok
+test_preview_rejects_bad_values_and_overwithdrawal (test_ui_polish.UIPolishTests.test_preview_rejects_bad_values_and_overwithdrawal) ... ok
+test_preview_values (test_ui_polish.UIPolishTests.test_preview_values) ... ok
+test_sort_numeric_not_lexicographic (test_ui_polish.UIPolishTests.test_sort_numeric_not_lexicographic) ... ok
+test_widths_fill_large_viewport (test_ui_polish.UIPolishTests.test_widths_fill_large_viewport) ... ok
+test_widths_preserve_minimum_on_small_screen (test_ui_polish.UIPolishTests.test_widths_preserve_minimum_on_small_screen) ... ok
+test_all_fields_retained (test_ui_preferences.UIPreferencesTests.test_all_fields_retained) ... ok
+test_missing_bad_preferences (test_ui_preferences.UIPreferencesTests.test_missing_bad_preferences) ... ok
+test_zoom_roundtrip (test_ui_preferences.UIPreferencesTests.test_zoom_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 4.252s
+
+OK
+
+GUI smoke (Xorg virtual display)
+📊 โหลดข้อมูลจาก SQLite: 8 รายการ
+📋 โหลดประวัติ: 10 รายการ
+💰 โหลดธุรกรรม: 2 รายการ
+📊 โหลดข้อมูลจาก SQLite: 8 รายการ
+📋 โหลดประวัติ: 10 รายการ
+💰 โหลดธุรกรรม: 2 รายการ
+🔄 Refresh All - จำนวนข้อมูล: 8
+Responsive layout: requested 1600x940, actual 1600x940, text 85%, vertical
+Responsive layout: requested 1320x820, actual 1320x820, text 100%, vertical
+Responsive layout: requested 1024x700, actual 1024x700, text 115%, horizontal
+Responsive layout: requested 900x600, actual 900x600, text 150%, horizontal
+📊 โหลดข้อมูลจาก SQLite: 8 รายการ
+📋 โหลดประวัติ: 10 รายการ
+💰 โหลดธุรกรรม: 2 รายการ
+🔄 Refresh All - จำนวนข้อมูล: 8
+📊 โหลดข้อมูลจาก SQLite: 8 รายการ
+📋 โหลดประวัติ: 11 รายการ
+💰 โหลดธุรกรรม: 2 รายการ
+🔄 Refresh All - จำนวนข้อมูล: 8
+GUI smoke passed: seven pages, responsive layout, zoom persistence, field groups, draft preservation, search, stock filters, sorting, preview, period charts, popup editor, stock-in, movement ledger, analytics and backup.
+
+Windows Phase 3 user-provided log: 46 tests OK (2.087s); GUI smoke passed seven pages. DeprecationWarning observed.
+Windows Phase 4 test and EXE build NOT run.
+
+Windows Phase 4 RC1 Validation
+Date: 2026-12-25
+Python: 3.12.10
+Automated tests: 47/47 passed
+Execution time: 4.787 seconds
+DeprecationWarning: strict test suite passed
+GUI smoke test: 7 pages, 4 resolutions passed
+Windows EXE build: successful
+Packaged self-test: 6/6 checks passed
+EXE visual verification: 7 pages opened
+Manual transaction and PDF verification: pending
